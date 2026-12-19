@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "Thaali Tracker API",
+    "description": "API collection for Thaali Tracker - A system to manage and track thaali distribution",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/health",
+          "host": ["{{base_url}}"],
+          "path": ["api", "health"]
+        },
+        "description": "Check if the API is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Upload Records",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": "",
+              "description": "Excel file (.xlsx) with columns: sabeel_no, full_name, size, centre, contact_no"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/upload",
+          "host": ["{{base_url}}"],
+          "path": ["api", "upload"]
+        },
+        "description": "Upload an Excel file to import records. The file should have columns: sabeel_no, full_name, size, centre, contact_no"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Records",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/records?centre=all&size=all&search=",
+          "host": ["{{base_url}}"],
+          "path": ["api", "records"],
+          "query": [
+            {
+              "key": "centre",
+              "value": "all",
+              "description": "Filter by centre name or 'all' for no filter"
+            },
+            {
+              "key": "size",
+              "value": "all",
+              "description": "Filter by size (big/small) or 'all' for no filter"
+            },
+            {
+              "key": "search",
+              "value": "",
+              "description": "Search by name, sabeel_no, or contact_no"
+            }
+          ]
+        },
+        "description": "Retrieve records with optional filters"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Statistics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/stats",
+          "host": ["{{base_url}}"],
+          "path": ["api", "stats"]
+        },
+        "description": "Get statistics about thaali distribution including centre and size breakdowns"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Centres",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/centres",
+          "host": ["{{base_url}}"],
+          "path": ["api", "centres"]
+        },
+        "description": "Get list of all unique centres"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Sizes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/sizes",
+          "host": ["{{base_url}}"],
+          "path": ["api", "sizes"]
+        },
+        "description": "Get list of all unique sizes"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Individual Thaali Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"thaali\": 1,\n  \"done\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/records/1/thaali",
+          "host": ["{{base_url}}"],
+          "path": ["api", "records", "1", "thaali"]
+        },
+        "description": "Update thaali status for a specific record by ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Bulk Thaali Status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"thaali\": 1,\n  \"done\": true,\n  \"centre\": \"Centre Name\",\n  \"size\": \"big\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/records/bulk/thaali",
+          "host": ["{{base_url}}"],
+          "path": ["api", "records", "bulk", "thaali"]
+        },
+        "description": "Bulk update thaali status for records matching centre and/or size filters"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}
